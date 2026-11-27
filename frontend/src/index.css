@@ -1,0 +1,158 @@
+/* ===========================
+   COLOR PALETTE (same as the original templates)
+=========================== */
+:root {
+  --primary: #0ea5e9;
+  --primary-dark: #0284c7;
+  --secondary: #bae6fd;
+  --background: #f0f9ff;
+  --text: #0f172a;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Bootstrap primary button with the project color */
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover,
+.btn-primary:disabled {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* ===========================
+   INTERNAL LAYOUT
+=========================== */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  padding: 30px;
+  background: var(--primary);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar .logo {
+  color: white;
+  margin-bottom: 40px;
+}
+.sidebar-link {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+.sidebar-link:hover {
+  background: #38bdf8;
+  color: white;
+}
+.sidebar-link.active {
+  background: var(--primary-dark);
+}
+.sidebar-user {
+  margin-top: auto;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 40px;
+  min-width: 0;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Aligns the form buttons with the inputs (they have no label above) */
+.form-actions {
+  padding-top: 32px;
+}
+
+.invoice-card {
+  max-width: 600px;
+  border: none;
+  border-radius: 15px;
+}
+
+/* ===========================
+   HOME PAGE
+=========================== */
+.home-navbar {
+  background: var(--primary);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+.hero {
+  padding: 80px 0;
+}
+.feature-card {
+  border: none;
+  border-radius: 15px;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ===========================
+   LOGIN PAGE
+=========================== */
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+.login-container {
+  width: 100%;
+  max-width: 760px;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ===========================
+   RESPONSIVE AND PRINT
+=========================== */
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+  .content {
+    padding: 20px;
+  }
+}
+
+@media print {
+  .sidebar,
+  .no-print {
+    display: none !important;
+  }
+  .content {
+    padding: 0;
+  }
+}
