@@ -129,9 +129,9 @@ pip install -r requirements.txt
 python -m pytest -v
 ```
 
-The project includes automated tests for the user management module.
+The project includes automated tests for the user, product, order and system services.
 
-**Current test results:** 10 tests passed successfully.
+**Current test results:** 42 tests.
 
 ---
 
@@ -152,6 +152,9 @@ YENNIFERMEJIA_AA3_EV01/
 │   ├── schemas.py             # Pydantic models and data validation
 │   ├── security.py            # Password hashing and security utilities
 │   └── server.py              # FastAPI server configuration
+│
+├── docs/
+│   └── API_DOCUMENTATION.md   # Documentation of every web service
 │
 ├── database_design/
 │   ├── ERD_diagram.png        # Entity-Relationship Diagram
@@ -181,7 +184,13 @@ YENNIFERMEJIA_AA3_EV01/
 │   ├── products.html          # Products management interface
 │   └── users.html             # Users management interface
 │
+├── frontend/                  # React frontend (see frontend/README.md)
+│
 ├── tests/
+│   ├── conftest.py            # Shared fixtures (temporary database)
+│   ├── test_orders.py         # Automated order and invoice tests
+│   ├── test_products.py       # Automated product tests
+│   ├── test_system.py         # Automated service status test
 │   └── test_users.py          # Automated user module tests
 │
 ├── .gitignore                 # Git ignored files and directories
@@ -231,6 +240,44 @@ python -m pytest -v
 ```
 
 **Test Results:** 10 tests passed successfully.
+
+---
+
+## 🌐 Web Services (REST API)
+
+The backend exposes 17 REST services in JSON, documented one by one in
+[`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md). While the server is running, the
+interactive documentation is available at <http://127.0.0.1:8000/docs> (Swagger UI).
+
+```bash
+uvicorn app.server:app --reload
+```
+
+### Products
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/products` | List products (`?max_stock=5` for a low-stock report). |
+| `GET` | `/products/{product_id}` | Retrieve a specific product. |
+| `POST` | `/products` | Create a product (the name is saved in lowercase). |
+| `PUT` | `/products/{product_id}` | Update the price and/or the stock. |
+| `DELETE` | `/products/{product_id}` | Delete a product that is not part of any order. |
+
+### Orders and invoices
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/orders` | Create an order and subtract the stock in one transaction. |
+| `POST` | `/orders/{order_id}/items` | Add another product to an existing order. |
+| `GET` | `/orders` | List orders, newest first (`?user_id=1` for one customer). |
+| `GET` | `/orders/{order_id}` | Retrieve one order with its items. |
+| `GET` | `/orders/{order_id}/invoice` | Invoice compiled by joining four tables. |
+
+### System
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Check that the API is running. |
 
 ---
 
