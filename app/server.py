@@ -9,8 +9,19 @@ from app.routers import products, orders, users
 # 1. Initialize the FastAPI application with metadata
 app = FastAPI(
     title="Virtual Store API",
-    description="Enterprise-grade architecture for managing inventory and customer orders",
-    version="1.0.0",
+    description=(
+        "RESTful web services to manage users, the product catalog and customer orders "
+        "of the Virtual Store project. All the data is exchanged in JSON. "
+        "The full reference of the services is in docs/API_DOCUMENTATION.md."
+    ),
+    version="1.1.0",
+    # Descriptions shown for each group of endpoints in Swagger UI (/docs).
+    openapi_tags=[
+        {"name": "Users", "description": "Registration, login and administration of users (FR1)."},
+        {"name": "Products", "description": "Catalog, inventory and administrative tools (FR2, FR3, FR6)."},
+        {"name": "Orders", "description": "Order creation, history, detail and invoices (FR4, FR5, FR7)."},
+        {"name": "System", "description": "Service status."},
+    ],
 )
 
 # Static files mounting and template directory configuration
@@ -30,6 +41,14 @@ app.add_middleware(
 app.include_router(products.router)
 app.include_router(orders.router)
 app.include_router(users.router)
+
+
+# ---------- SERVICE STATUS ----------
+
+@app.get("/health", tags=["System"], summary="Check that the API is running")
+def health_check():
+    """Return a simple answer so clients can check that the service is available."""
+    return {"status": "ok", "service": "Virtual Store API", "version": app.version}
 
 
 # ---------- HTML VIEWS ----------
