@@ -68,7 +68,7 @@ frontend/src/
 | Products | `/products` | `GET`, `POST`, `PUT`, `DELETE /products` |
 | Orders | `/orders` | `GET /orders`, `POST /orders` |
 | Users (admin) | `/users` | `GET`, `POST`, `PUT`, `DELETE /users` |
-| Invoice | `/invoice` | `GET /orders` |
+| Invoice | `/invoice` | `GET /orders`, `GET /orders/{id}/invoice` |
 
 ## Access rules
 
@@ -90,5 +90,5 @@ frontend/src/
 ## Notes
 
 - The API does not return a token, so the session is kept in `sessionStorage` and ends when the tab is closed.
-- The API returns only the order total (no item lines), so the invoice shows the order-level data.
+- The invoice page shows the items of each order, loaded from `GET /orders/{id}/invoice`.
 - Product names cannot be changed after creation because `PUT /products/{id}` only updates price and stock.

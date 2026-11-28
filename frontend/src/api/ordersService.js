@@ -12,6 +12,11 @@ export function createOrder(order) {
   return request('/orders', { method: 'POST', body: order });
 }
 
+/** Return the invoice of an order (customer, items with names and prices, and total). */
+export function getInvoice(orderId) {
+  return request(`/orders/${orderId}/invoice`);
+}
+
 /**
  * Administrators see every order; customers only see their own.
  * @param {Array} orders - Orders returned by the API.
