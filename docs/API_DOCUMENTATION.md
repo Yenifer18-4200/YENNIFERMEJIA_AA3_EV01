@@ -429,6 +429,11 @@ python -m pytest -v
 | `tests/test_orders.py` | Services 12 to 16 |
 | `tests/test_system.py` | Service 17 |
 
+### 7.1 Postman collection
+
+The folder `postman/` contains a Postman collection with 39 requests (and their automated checks) that
+cover the 17 services, including the error cases. See `postman/README.md` to run it.
+
 ## 8. Known limitations
 
 - The API does not issue tokens, so the endpoints are not protected by role. The React frontend hides

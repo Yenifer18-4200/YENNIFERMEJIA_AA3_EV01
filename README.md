@@ -186,6 +186,10 @@ YENNIFERMEJIA_AA3_EV01/
 │
 ├── frontend/                  # React frontend (see frontend/README.md)
 │
+├── postman/
+│   ├── Virtual_Store_API.postman_collection.json  # Postman tests of the API
+│   └── README.md              # How to run the Postman tests
+│
 ├── tests/
 │   ├── conftest.py            # Shared fixtures (temporary database)
 │   ├── test_orders.py         # Automated order and invoice tests
